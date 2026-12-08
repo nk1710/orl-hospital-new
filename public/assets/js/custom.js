@@ -889,7 +889,14 @@ var form = $('.contact__form'),
                 attachSwitcherEvents(navDiv);
             }
 
-            ensureGoogleTranslate();
+            // Load Google Translate only if the page did not already include it.
+            if (!(window.google && window.google.translate) &&
+                !document.querySelector('script[src*="translate_a/element.js"]')) {
+                var gt = document.createElement('script');
+                gt.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+                gt.async = true;
+                document.body.appendChild(gt);
+            }
         }
 
         if (document.readyState === 'loading') {

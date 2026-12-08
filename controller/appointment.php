@@ -1,81 +1,56 @@
 <?php
 /**
  * ORL International Hospital - Appointment Controller
+ * Called by submitAppointment() in public/assets/js/script.js.
  */
-header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, OPTIONS');
+require_once __DIR__ . '/security.php';
+orl_guard_request();
+require_once __DIR__ . '/mail_helper.php';
 
-if ($_SERVER["REQUEST_METHOD"] == "OPTIONS") {
-    http_response_code(200);
-    exit;
+$name    = orl_field('name', 100);
+$mobile  = orl_clean_mobile($_POST['mobile'] ?? '');
+$email   = filter_var(orl_field('email', 150), FILTER_VALIDATE_EMAIL) ?: '';
+$doctor  = orl_field('doctor', 100, 'Not Specified') ?: 'Not Specified';
+$dept    = orl_field('designation', 100, 'General') ?: 'General';
+$date    = orl_field('booking_on', 30, 'Not Specified') ?: 'Not Specified';
+$time    = orl_field('time_slot', 50, 'Not Specified') ?: 'Not Specified';
+$address = orl_field('address', 200);
+$message = orl_text('remark');
+$source  = orl_field('source', 300, $_SERVER['HTTP_REFERER'] ?? 'Website');
+
+if ($name === '') {
+    orl_json(['success' => false, 'message' => 'Please enter your name.']);
+}
+if ($mobile === '') {
+    orl_json(['success' => false, 'message' => 'Please enter a valid 10-digit mobile number.']);
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    require_once __DIR__ . '/mail_helper.php';
+$attachment = orl_safe_attachment('attachment');
 
-    // Sanitize Inputs
-    $name = isset($_POST["name"]) ? strip_tags(trim($_POST["name"])) : '';
-    $mobile = isset($_POST["mobile"]) ? strip_tags(trim($_POST["mobile"])) : '';
-    $email = isset($_POST["email"]) ? strip_tags(trim($_POST["email"])) : '';
-    $doctor = isset($_POST["doctor"]) ? strip_tags(trim($_POST["doctor"])) : 'Not Specified';
-    $dept = isset($_POST["designation"]) ? strip_tags(trim($_POST["designation"])) : 'General';
-    $date = isset($_POST["booking_on"]) ? strip_tags(trim($_POST["booking_on"])) : 'Not Specified';
-    $time = isset($_POST["time_slot"]) ? strip_tags(trim($_POST["time_slot"])) : 'Not Specified';
-    $address = isset($_POST["address"]) ? strip_tags(trim($_POST["address"])) : '';
-    $message = isset($_POST["remark"]) ? strip_tags(trim($_POST["remark"])) : '';
-    $source = isset($_POST["source"]) ? strip_tags(trim($_POST["source"])) : ($_SERVER['HTTP_REFERER'] ?? 'Website');
+try {
+    $mailer = new HospitalMailer();
+    $result = $mailer->sendLead([
+        'type'     => 'Appointment Request',
+        'name'     => $name,
+        'mobile'   => $mobile,
+        'email'    => $email,
+        'doctor'   => $doctor,
+        'service'  => $dept,
+        'date'     => $date,
+        'time'     => $time,
+        'location' => $address,
+        'message'  => $message,
+        'source'   => $source
+    ], $attachment);
 
-    // Validation
-    if (empty($mobile) && empty($name)) {
-        echo json_encode([
-            "success" => false,
-            "message" => "Please enter your name and contact mobile number."
-        ]);
-        exit;
-    }
-
-    if (empty($mobile)) {
-        echo json_encode([
-            "success" => false,
-            "message" => "Please enter a valid mobile number."
-        ]);
-        exit;
-    }
-
-    // Attachment processing
-    $attachment = null;
-    if (isset($_FILES['attachment']) && $_FILES['attachment']['error'] == UPLOAD_ERR_OK) {
-        $attachment = $_FILES['attachment'];
-    }
-
-    try {
-        $mailer = new HospitalMailer();
-        $result = $mailer->sendLead([
-            'type'     => 'Appointment Request',
-            'name'     => $name,
-            'mobile'   => $mobile,
-            'email'    => $email,
-            'doctor'   => $doctor,
-            'service'  => $dept,
-            'date'     => $date,
-            'time'     => $time,
-            'location' => $address,
-            'message'  => $message,
-            'source'   => $source
-        ], $attachment);
-
-        echo json_encode([
-            "success" => true,
-            "message" => "Your appointment request has been submitted successfully! Our team will contact you shortly to confirm.",
-            "status"  => $result['mail_status']
-        ]);
-    } catch (Exception $e) {
-        echo json_encode([
-            "success" => false,
-            "message" => "Unable to process appointment right now. Please call us directly at +919311449825."
-        ]);
-    }
-} else {
-    echo json_encode(["success" => false, "message" => "Invalid Request Method."]);
+    orl_json([
+        'success' => true,
+        'message' => 'Your appointment request has been submitted successfully! Our team will contact you shortly to confirm.',
+        'status'  => $result['mail_status']
+    ]);
+} catch (Exception $e) {
+    orl_json([
+        'success' => false,
+        'message' => 'Unable to process appointment right now. Please call us directly at +919311449825.'
+    ]);
 }
