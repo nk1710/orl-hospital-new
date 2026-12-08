@@ -320,3 +320,9 @@
     initBookingPage();
   }
 })();
+
+// Keep the footer copyright year current.
+(function () {
+  var y = String(new Date().getFullYear());
+  document.querySelectorAll('.orl-year').forEach(function (el) { el.textContent = y; });
+})();

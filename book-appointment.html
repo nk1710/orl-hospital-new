@@ -35,8 +35,10 @@
 
 
 <!-- Stylesheets -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow&family=Barlow+Condensed&family=Gilda+Display&display=swap">
-<link rel="stylesheet" href="public/assets/css/plugins.css"> 
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Barlow&family=Barlow+Condensed&family=Gilda+Display&display=swap">
+<link rel="stylesheet" href="public/assets/css/plugins.css">
+<link rel="stylesheet" href="public/assets/css/orl-theme.css"> 
 
 <!-- Additional Scripts -->
  
@@ -46,7 +48,7 @@
 <div class="top-header">
 <div class="m-auto ms-lg-5">
 <a href="tel:+919311449825" onClick="log('call');" class="top-size-icon pe-4 border-end"> 
-<img src="public/img/phone-icon.png" class="w-25px" alt="Phone Icon" title="Call Now"> +919311449825 </a> 
+<img src="public/img/phone-icon.png" class="w-25px" alt="Phone Icon" title="Call Now"> +91 93114 49825 </a> 
 <a href="gallery.html" class="pe-4 ps-4 border-end" title="Our Happy Faces"> <span class="ti-face-smile me-1"></span> Our Happy Faces </a>
 <a href="facilities.html" class="ps-4" title="Our Facilities"> <span class="ti-panel me-1"></span> Our Facilities</a> 
 </div>
@@ -315,127 +317,39 @@ Throat Surgery </span><i class="ti-angle-right menu-i-icon"></i> </a>
 <div class="col-md-12 mb-3">
 <label>Choose Your Doctor</label>
 <select class="form-control" name="doctor" id="doctor" onChange="getSpecialization(this);">
-<option value="Dr. Dhirendra Singh Kushwah"
-        data-designation="ENT/ Otorhinolaryngologist"
-        data-timeslot="1"
-        data-isdefault="1">
-    Dr. Dhirendra Singh Kushwah</option>
-<option value="Dr. Shaista Gul Raunaq"
-        data-designation="Sr. Consultant"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Shaista Gul Raunaq</option>
-<option value="Dr. Sachin Maurya"
-        data-designation="Dermatology"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Sachin Maurya</option>
-<option value="Dr. Neeraj Nikunj"
-        data-designation="Pediatrician"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Neeraj Nikunj</option>
-<option value="Dr. Shahid Rasool"
-        data-designation="ENT"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Shahid Rasool</option>
-<option value="Dr. Chandan Bhattacharya"
-        data-designation="Physician"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Chandan Bhattacharya</option>
-<option value="Dr. Neel Kamal"
-        data-designation="Ortho"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Neel Kamal</option>
-<option value="Dr. Sanjay Meena"
-        data-designation="Ortho"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Sanjay Meena</option>
-<option value="Dr. Gaurav Narayan"
-        data-designation="Gastrologist"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Gaurav Narayan</option>
-<option value="Dr. O P Gupta"
-        data-designation="Spine Surgeon"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. O P Gupta</option>
-<option value="Dr. Ashwani Kumar Singh"
-        data-designation="Plastic Surgeon"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Ashwani Kumar Singh</option>
-<option value="Dr. Ashutosh Mishra"
-        data-designation="Plastic Surgeon"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Ashutosh Mishra</option>
-<option value="Dr. Omang Agrawal"
-        data-designation="Urologist"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Omang Agrawal</option>
-<option value="Dr. Shah"
-        data-designation="Aesthetic Dermatology"
-        data-timeslot="0"
-        data-isdefault="0">
-    Dr. Shah</option>
-<option value="Dr. Fayaz Ahmad Bhat"
-        data-designation="Cardiologist"
-        data-timeslot="0"
-        data-isdefault="0" data-opd="17-20">
-    Dr. Fayaz Ahmad Bhat</option>
+<option value="">Select doctor</option>
+<option value="Dr. Dhirendra Singh Kushwah" data-designation="ENT">Dr. Dhirendra Singh Kushwah &ndash; ENT Surgeon</option>
+<option value="Dr. Shaista Gul Raunaq" data-designation="Obstetrics &amp; Gynaecology" data-opd="10-16">Dr. Shaista Gul Raunaq &ndash; Obstetrician &amp; Gynaecologist</option>
+<option value="Dr. Fayaz Ahmad Bhat" data-designation="Cardiology" data-opd="17-20">Dr. Fayaz Ahmad Bhat &ndash; Cardiologist</option>
+<option value="Dr. Omang Agrawal" data-designation="Urology">Dr. Omang Agrawal &ndash; Urologist</option>
+<option value="Dr. Shah" data-designation="Dermatology">Dr. Shah &ndash; Aesthetic Dermatologist</option>
+<option value="Dr. Sachin Maurya" data-designation="Dermatology">Dr. Sachin Maurya &ndash; Dermatologist</option>
+<option value="Dr. Neeraj Nikunj" data-designation="Paediatrics">Dr. Neeraj Nikunj &ndash; Paediatrician</option>
+<option value="Dr. O P Gupta" data-designation="Orthopaedics &amp; Spine">Dr. O P Gupta &ndash; Orthopaedic &amp; Spine Surgeon</option>
+<option value="Dr. Sanjay Meena" data-designation="Orthopaedics &amp; Spine">Dr. Sanjay Meena &ndash; Orthopaedic Doctor</option>
+<option value="Dr. Gaurav Narayan" data-designation="Gastroenterology">Dr. Gaurav Narayan &ndash; Gastroenterologist</option>
+<option value="Dr. Chandan Bhattacharya" data-designation="General Medicine">Dr. Chandan Bhattacharya &ndash; General Physician</option>
+<option value="Dr. Neel Kamal" data-designation="General Medicine">Dr. Neel Kamal &ndash; General Physician</option>
+<option value="Dr. Ashwani Kumar Singh" data-designation="Plastic Surgery">Dr. Ashwani Kumar Singh &ndash; Plastic Surgeon</option>
+<option value="Dr. Ashutosh Mishra" data-designation="Plastic Surgery">Dr. Ashutosh Mishra &ndash; Plastic Surgeon</option>
+<option value="Dr. Shahid Rasool" data-designation="General Medicine">Dr. Shahid Rasool &ndash; Medical Officer</option>
 </select>
 </div>
 
 <div class="col-md-12 mb-3">
 <label>Choose Your Department</label>
 <select class="form-control" name="designation" id="designation">
-<option value="">Choose any</option>
-    <option value="ENT/ Otorhinolaryngologist"
-            data-doctor="Dr. Dhirendra Singh Kushwah">
-        ENT/ Otorhinolaryngologist    </option>
-    <option value="Sr. Consultant"
-            data-doctor="Dr. Shaista Gul Raunaq">
-        Sr. Consultant    </option>
-    <option value="Dermatology"
-            data-doctor="Dr. Sachin Maurya">
-        Dermatology    </option>
-    <option value="Pediatrician"
-            data-doctor="Dr. Neeraj Nikunj">
-        Pediatrician    </option>
-    <option value="ENT"
-            data-doctor="Dr. Shahid Rasool">
-        ENT    </option>
-    <option value="Physician"
-            data-doctor="Dr. Chandan Bhattacharya">
-        Physician    </option>
-    <option value="Ortho"
-            data-doctor="Dr. Neel Kamal">
-        Ortho    </option>
-    <option value="Gastrologist"
-            data-doctor="Dr. Gaurav Narayan">
-        Gastrologist    </option>
-    <option value="Spine Surgeon"
-            data-doctor="Dr. O P Gupta">
-        Spine Surgeon    </option>
-    <option value="Plastic Surgeon"
-            data-doctor="Dr. Ashwani Kumar Singh">
-        Plastic Surgeon    </option>
-    <option value="Urologist"
-            data-doctor="Dr. Omang Agrawal">
-        Urologist    </option>
-    <option value="Aesthetic Dermatology"
-            data-doctor="Dr. Shah">
-        Aesthetic Dermatology    </option>
-    <option value="Cardiologist"
-            data-doctor="Dr. Fayaz Ahmad Bhat">
-        Cardiologist    </option>
+<option value="">Select department</option>
+<option value="ENT" data-doctor="Dr. Dhirendra Singh Kushwah">ENT</option>
+<option value="Obstetrics &amp; Gynaecology" data-doctor="Dr. Shaista Gul Raunaq">Obstetrics &amp; Gynaecology</option>
+<option value="Cardiology" data-doctor="Dr. Fayaz Ahmad Bhat">Cardiology</option>
+<option value="Urology" data-doctor="Dr. Omang Agrawal">Urology</option>
+<option value="Dermatology" data-doctor="Dr. Shah">Dermatology</option>
+<option value="Paediatrics" data-doctor="Dr. Neeraj Nikunj">Paediatrics</option>
+<option value="Orthopaedics &amp; Spine" data-doctor="Dr. O P Gupta">Orthopaedics &amp; Spine</option>
+<option value="Gastroenterology" data-doctor="Dr. Gaurav Narayan">Gastroenterology</option>
+<option value="General Medicine" data-doctor="Dr. Chandan Bhattacharya">General Medicine</option>
+<option value="Plastic Surgery" data-doctor="Dr. Ashwani Kumar Singh">Plastic Surgery</option>
 </select>
 </div>
 
@@ -939,7 +853,7 @@ Throat Surgery </span><i class="ti-angle-right menu-i-icon"></i> </a>
 <div class="row gy-3 align-items-lg-center">
 <div class="col-12 col-lg-12">
 <div class="copyright-wrapper d-block mb-1 fs-7 text-light text-start">
-© 2025 ORL International Hospital - All Rights Reserved.
+© <span class="orl-year">2026</span> ORL International Hospital. All rights reserved.
 </div>
 </div>
 

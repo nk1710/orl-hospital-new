@@ -78,18 +78,6 @@ var contentWayPoint = function () {
     }, { offset: '85%' });
 };
 
-// Reset animation when scrolling back to the top
-$(window).on("scroll", function () {
-    if ($(window).scrollTop() === 0) {
-        $('.animate-box').removeClass('animated fadeIn fadeInLeft fadeInRight fadeInUp');
-
-        // Reinitialize the animation triggers
-        setTimeout(() => {
-            contentWayPoint();  
-        }, 500); 
-    }
-});
-
 $(function () {
     contentWayPoint();
 });
