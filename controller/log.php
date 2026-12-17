@@ -26,7 +26,7 @@ try {
         'source'  => $source
     ]);
 
-    $redirect = 'thank-you.html';
+    $redirect = '/thank-you';
     $lowerType = strtolower($type);
     if (strpos($lowerType, 'whats') !== false) {
         $redirect = 'https://api.whatsapp.com/send?phone=917428122164&text=' . urlencode("Hi ORL Hospital, My name is $name ($mobile). I would like to consult with a specialist.");

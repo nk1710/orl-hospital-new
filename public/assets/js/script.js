@@ -20,7 +20,7 @@
     appointment: BASE + '/controller/appointment.php',
     sticky: BASE + '/controller/log.php?action=submit_sticky'
   };
-  var THANK_YOU = BASE + '/thank-you.html';
+  var THANK_YOU = BASE + '/thank-you';
   var HOSPITAL_ADDRESS = 'ORL International Hospital, Plot No. 89, Pocket - 1, Jasola Vihar, New Delhi - 110025';
   var DEFAULT_IMAGE = 'uploads/page/698af669634d0.jpg';
   var DEFAULT_OPD = [10, 20]; // 10:00 AM - 8:00 PM
@@ -150,7 +150,7 @@
         q = /^dr\.?\s/i.test(subject) ? '?doctor=' : '?service=';
         q += encodeURIComponent(subject.replace(/&amp;/g, '&'));
       }
-      window.location.href = BASE + '/book-appointment.html' + q;
+      window.location.href = BASE + '/book-appointment' + q;
       return;
     }
 

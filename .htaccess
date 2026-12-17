@@ -1,5 +1,12 @@
 RewriteEngine On
 
+# Old .html addresses -> clean addresses (keeps Google rankings and shared links)
+RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://www.orlinternationalhospital.com/ [R=301,L,NC]
+RewriteCond %{THE_REQUEST} ^(GET|HEAD)\s/+[a-z0-9-]+\.html[\s?] [NC]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^([a-z0-9-]+)\.html$ https://www.orlinternationalhospital.com/$1 [R=301,L,NC]
+
 # Force HTTPS + www
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} !^www\.orlinternationalhospital\.com$ [NC]
