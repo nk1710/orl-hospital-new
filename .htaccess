@@ -6,3 +6,12 @@ RewriteCond %{HTTP_HOST} !^www\.orlinternationalhospital\.com$ [NC]
 RewriteRule ^ https://www.orlinternationalhospital.com%{REQUEST_URI} [R=301,L]
 
 RewriteRule ^\.builds - [F,L]
+
+# /page/ -> /page
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)/$ https://www.orlinternationalhospital.com/$1 [R=301,L]
+
+# /page -> page.html (address bar stays clean)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)$ $1.html [L]
