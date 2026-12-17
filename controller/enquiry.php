@@ -40,6 +40,6 @@ try {
 } catch (Exception $e) {
     orl_json([
         'success' => false,
-        'message' => 'Something went wrong while sending your inquiry. Please call +919311449825.'
+        'message' => 'Something went wrong while sending your inquiry. Please call +917428122164.'
     ]);
 }

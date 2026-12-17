@@ -29,9 +29,9 @@ try {
     $redirect = 'thank-you.html';
     $lowerType = strtolower($type);
     if (strpos($lowerType, 'whats') !== false) {
-        $redirect = 'https://api.whatsapp.com/send?phone=919311449825&text=' . urlencode("Hi ORL Hospital, My name is $name ($mobile). I would like to consult with a specialist.");
+        $redirect = 'https://api.whatsapp.com/send?phone=917428122164&text=' . urlencode("Hi ORL Hospital, My name is $name ($mobile). I would like to consult with a specialist.");
     } elseif (strpos($lowerType, 'call') !== false || strpos($lowerType, 'phone') !== false) {
-        $redirect = 'tel:+919311449825';
+        $redirect = 'tel:+917428122164';
     }
 
     orl_json([
@@ -43,6 +43,6 @@ try {
 } catch (Exception $e) {
     orl_json([
         'success' => false,
-        'message' => 'Connection failed. Please call +919311449825 directly.'
+        'message' => 'Connection failed. Please call +917428122164 directly.'
     ]);
 }

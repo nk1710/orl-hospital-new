@@ -75,7 +75,7 @@ function orl_guard_request()
         orl_json(['success' => true, 'message' => 'Thank you! Our team will contact you shortly.']);
     }
     if (orl_rate_limited()) {
-        orl_json(['success' => false, 'message' => 'Too many requests. Please wait a few minutes or call +919311449825.'], 429);
+        orl_json(['success' => false, 'message' => 'Too many requests. Please wait a few minutes or call +917428122164.'], 429);
     }
 }
 

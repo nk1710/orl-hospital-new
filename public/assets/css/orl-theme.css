@@ -501,3 +501,30 @@ label { font-weight: 600; color: var(--orl-navy); font-size: 14px; }
   .orl-doc h2, .orl-doc h3, .orl-doc h2 a, .orl-doc h3 a { font-size: 15.5px !important; }
   .orl-dr-photo { max-width: 200px; margin: 0 auto; }
 }
+
+/* ---------- doctor spotlight (home banner + speciality pages) ---------- */
+.orl-spot-home { padding: 72px 0 0; }
+.orl-spot-page { padding: 48px 0 0; }
+.orl-spot-card {
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: center;
+  background: linear-gradient(120deg, var(--orl-mint), #fff 70%); border: 1px solid var(--orl-line);
+  border-radius: 26px; padding: 30px; box-shadow: var(--orl-shadow);
+}
+.orl-spot-page .orl-spot-card { grid-template-columns: 200px minmax(0, 1fr); gap: 30px; padding: 24px; }
+.orl-spot-photo { display: block; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: var(--orl-shadow); }
+.orl-spot-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.orl-spot-title { font-size: clamp(26px, 3vw, 38px); font-weight: 800; margin: 0 0 6px; }
+.orl-spot-page .orl-spot-title { font-size: clamp(22px, 2.4vw, 28px); }
+.orl-spot .role { font-size: 17px; font-weight: 600; color: var(--orl-blue); margin: 0 0 2px; }
+.orl-spot .quals { font-size: 15px; color: var(--orl-muted); margin: 0 0 12px; }
+.orl-spot .txt { margin: 0 0 16px; }
+.orl-spot .orl-tags { margin-bottom: 20px; }
+.orl-spot .orl-tags span { background: #fff; }
+.orl-tag-links a { padding: 9px 14px; border-radius: 12px; background: var(--orl-mint); border: 1px solid var(--orl-line); color: var(--orl-teal-dark); font-size: 14px; font-weight: 600; text-decoration: none; }
+.orl-tag-links a:hover { border-color: var(--orl-teal); }
+@media (max-width: 767px) {
+  .orl-spot-home { padding-top: 48px; }
+  .orl-spot-page { padding-top: 32px; }
+  .orl-spot-card, .orl-spot-page .orl-spot-card { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+  .orl-spot-photo { width: 100%; max-width: 240px; margin: 0 auto; }
+}

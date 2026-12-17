@@ -119,13 +119,13 @@
           if (window.gtag) window.gtag('event', 'generate_lead', { form_id: form.id || 'form' });
           onSuccess(res);
         } else {
-          notification('error', (res && res.message) || 'Something went wrong. Please call +91 9311449825.');
+          notification('error', (res && res.message) || 'Something went wrong. Please call +91 7428 122 164.');
         }
       })
       .catch(function (err) {
         restore();
         if (window.console) console.error('Form submit failed:', err);
-        notification('error', 'Could not send right now. Please call us at +91 9311449825.');
+        notification('error', 'Could not send right now. Please call us at +91 7428 122 164.');
       });
   }
 
@@ -171,14 +171,14 @@
     var order = is_popup == 1 ? ['ajax-form-popup', 'ajax-form'] :
       is_popup == 2 ? ['ajax-form-landing', 'ajax-form'] : ['ajax-form', 'ajax-form-popup'];
     var form = findForm(order) || document.querySelector('form.contact__form');
-    if (!form) { notification('error', 'Form not found. Please call +91 9311449825.'); return; }
+    if (!form) { notification('error', 'Form not found. Please call +91 7428 122 164.'); return; }
     send(form, ENDPOINTS.inquiry, function () { window.location.href = THANK_YOU; });
   }
 
   // is_popup: 1 = full booking page form, otherwise the homepage quick form.
   function submitAppointment(is_popup) {
     var form = findForm(is_popup == 1 ? ['appointment-popup', 'appointment-form'] : ['appointment-form', 'appointment-popup']);
-    if (!form) { notification('error', 'Form not found. Please call +91 9311449825.'); return; }
+    if (!form) { notification('error', 'Form not found. Please call +91 7428 122 164.'); return; }
     send(form, ENDPOINTS.appointment, function () { window.location.href = THANK_YOU; });
   }
 
@@ -235,7 +235,7 @@
   }
 
   function formatHour(h) {
-    var ampm = h >= 12 ? 'PM' : 'AM';
+    var ampm = h % 24 >= 12 ? 'PM' : 'AM';
     var h12 = h % 12 === 0 ? 12 : h % 12;
     return (h12 < 10 ? '0' : '') + h12 + ':00 ' + ampm;
   }
